@@ -27,13 +27,13 @@ export default async function ProductPage({ params }: { params: { slug: string }
     <div className="mx-auto max-w-6xl px-6 py-12">
       <div className="grid md:grid-cols-2 gap-12">
         <div className="space-y-3">
-          <div className="relative aspect-[3/4] bg-white border border-gold/20">
+          <div className="relative aspect-[3/4] bg-white border border-neutral-200">
             <Image src={mainImage} alt={product.name} fill className="object-cover" priority />
           </div>
           {images.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
               {images.slice(1).map((img) => (
-                <div key={img.id} className="relative aspect-square bg-white border border-gold/20">
+                <div key={img.id} className="relative aspect-square bg-white border border-neutral-200">
                   <Image src={img.url} alt={img.alt ?? product.name} fill className="object-cover" />
                 </div>
               ))}
@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
 
         <div>
           {product.categories && (
-            <p className="text-xs uppercase tracking-widest text-gold-dark mb-2">
+            <p className="text-xs uppercase tracking-widest text-accent mb-2">
               {product.categories.name}
             </p>
           )}

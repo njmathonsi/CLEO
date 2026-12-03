@@ -182,13 +182,13 @@ export default function CheckoutPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-4 bg-charcoal text-cream uppercase tracking-widest text-sm font-semibold hover:bg-gold-dark disabled:opacity-50"
+          className="w-full py-4 bg-charcoal text-white uppercase tracking-widest text-sm font-semibold hover:bg-accent disabled:opacity-50"
         >
           {loading ? "Redirecting to secure payment…" : `Pay R${total.toFixed(0)} with Paystack`}
         </button>
       </form>
 
-      <div className="bg-white border border-gold/20 p-6 h-fit">
+      <div className="bg-white border border-neutral-200 p-6 h-fit">
         <h2 className="font-serif text-xl text-charcoal mb-4">Order Summary</h2>
         <div className="space-y-3 mb-4">
           {lines.map((l) => (
@@ -200,7 +200,7 @@ export default function CheckoutPage() {
             </div>
           ))}
         </div>
-        <div className="border-t border-gold/20 pt-4 space-y-2 text-sm">
+        <div className="border-t border-neutral-200 pt-4 space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Subtotal</span>
             <span>R{subtotal().toFixed(0)}</span>
@@ -209,7 +209,7 @@ export default function CheckoutPage() {
             <span>Shipping</span>
             <span>R{shippingFee.toFixed(0)}</span>
           </div>
-          <div className="flex justify-between font-semibold text-lg text-charcoal pt-2 border-t border-gold/20">
+          <div className="flex justify-between font-semibold text-lg text-charcoal pt-2 border-t border-neutral-200">
             <span>Total</span>
             <span>R{total.toFixed(0)}</span>
           </div>

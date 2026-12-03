@@ -41,7 +41,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-2xl font-semibold text-gold-dark">R{price.toFixed(0)}</p>
+        <p className="text-2xl font-semibold text-accent">R{price.toFixed(0)}</p>
       </div>
 
       {hasVariants && (
@@ -60,8 +60,8 @@ export default function AddToCartPanel({ product }: { product: Product }) {
                   onClick={() => setSelectedVariantId(v.id)}
                   className={`px-4 py-2 text-sm border transition-colors ${
                     selectedVariantId === v.id
-                      ? "bg-charcoal text-cream border-charcoal"
-                      : "border-charcoal/20 text-charcoal hover:border-gold"
+                      ? "bg-charcoal text-white border-charcoal"
+                      : "border-charcoal/20 text-charcoal hover:border-charcoal"
                   } ${disabled ? "opacity-30 cursor-not-allowed line-through" : ""}`}
                 >
                   {label}
@@ -97,7 +97,7 @@ export default function AddToCartPanel({ product }: { product: Product }) {
         className={`w-full py-4 uppercase tracking-widest text-sm font-semibold transition-colors ${
           outOfStock
             ? "bg-charcoal/20 text-charcoal/40 cursor-not-allowed"
-            : "bg-charcoal text-cream hover:bg-gold-dark"
+            : "bg-charcoal text-white hover:bg-accent"
         }`}
       >
         {outOfStock ? "Out of Stock" : added ? "Added to Bag ✓" : "Add to Bag"}

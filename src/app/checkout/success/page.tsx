@@ -75,7 +75,7 @@ export default async function CheckoutSuccessPage({
       )}
       <Link
         href="/shop"
-        className="inline-block bg-charcoal text-cream px-8 py-3 uppercase tracking-widest text-sm hover:bg-gold-dark"
+        className="inline-block bg-charcoal text-white px-8 py-3 uppercase tracking-widest text-sm hover:bg-accent"
       >
         Continue Shopping
       </Link>

@@ -1,6 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import { createProduct, toggleProductActive } from "../actions";
+import { createProduct, createCategory, toggleProductActive } from "../actions";
 
 export const dynamic = "force-dynamic";
 
@@ -21,15 +21,15 @@ export default async function AdminProductsPage() {
     <div className="mx-auto max-w-6xl px-6 py-10">
       <div className="flex items-center justify-between mb-8">
         <h1 className="font-serif text-3xl text-charcoal">Products</h1>
-        <Link href="/admin" className="text-sm uppercase tracking-widest text-gold-dark hover:underline">
+        <Link href="/admin" className="text-sm uppercase tracking-widest text-accent hover:underline">
           ← Dashboard
         </Link>
       </div>
 
       <div className="grid md:grid-cols-3 gap-10">
-        <div className="md:col-span-2 bg-white border border-gold/20 overflow-x-auto">
+        <div className="md:col-span-2 bg-white border border-neutral-200 overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-charcoal text-cream text-xs uppercase tracking-widest">
+            <thead className="bg-charcoal text-white text-xs uppercase tracking-widest">
               <tr>
                 <th className="text-left px-4 py-3">Product</th>
                 <th className="text-left px-4 py-3">Category</th>
@@ -37,7 +37,7 @@ export default async function AdminProductsPage() {
                 <th className="text-left px-4 py-3">Active</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gold/10">
+            <tbody className="divide-y divide-neutral-200">
               {products.map((p: any) => (
                 <tr key={p.id}>
                   <td className="px-4 py-3 font-medium text-charcoal">{p.name}</td>
@@ -74,7 +74,7 @@ export default async function AdminProductsPage() {
           </table>
         </div>
 
-        <div className="bg-white border border-gold/20 p-6 h-fit">
+        <div className="bg-white border border-neutral-200 p-6 h-fit">
           <h2 className="font-serif text-xl text-charcoal mb-4">Add Product</h2>
           <form action={createProduct} className="space-y-3">
             <input
@@ -96,6 +96,16 @@ export default async function AdminProductsPage() {
               placeholder="Price (R)"
               className="w-full border border-charcoal/20 px-3 py-2 text-sm"
             />
+            <input
+              type="number"
+              step="0.01"
+              name="compareAtPrice"
+              placeholder="Old price (R) — optional, shows a sale %"
+              className="w-full border border-charcoal/20 px-3 py-2 text-sm"
+            />
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="isFeatured" /> Show in Trending
+            </label>
             <select name="categoryId" className="w-full border border-charcoal/20 px-3 py-2 text-sm">
               <option value="">No category</option>
               {categories.map((c) => (
@@ -117,7 +127,7 @@ export default async function AdminProductsPage() {
             />
             <button
               type="submit"
-              className="w-full py-3 bg-charcoal text-cream uppercase tracking-widest text-xs hover:bg-gold-dark"
+              className="w-full py-3 bg-charcoal text-white uppercase tracking-widest text-xs hover:bg-accent"
             >
               Add Product
             </button>
@@ -127,6 +137,18 @@ export default async function AdminProductsPage() {
             paste the public URL here. Variants (sizes/colours/stock) are managed directly in the
             Supabase Table Editor for now.
           </p>
+        </div>
+
+        <div className="bg-white border border-neutral-200 p-6 h-fit">
+          <h2 className="font-serif text-xl text-charcoal mb-4">Add Category</h2>
+          <form action={createCategory} className="space-y-3">
+            <input required name="name" placeholder="Category name (e.g. Tops)" className="w-full border border-charcoal/20 px-3 py-2 text-sm" />
+            <input name="imageUrl" placeholder="Image URL (optional, shows in the round icon)" className="w-full border border-charcoal/20 px-3 py-2 text-sm" />
+            <button type="submit" className="w-full py-3 bg-charcoal text-white uppercase tracking-widest text-xs hover:bg-accent">
+              Add Category
+            </button>
+          </form>
+          <p className="text-xs text-charcoal/50 mt-3">Existing: {categories.map((c) => c.name).join(", ") || "none"}</p>
         </div>
       </div>
     </div>

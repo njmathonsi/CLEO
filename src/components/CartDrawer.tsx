@@ -19,11 +19,11 @@ export default function CartDrawer() {
       )}
 
       <aside
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transition-transform duration-300 flex flex-col ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transition-transform duration-300 flex flex-col ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between px-6 h-20 border-b border-gold/30">
+        <div className="flex items-center justify-between px-6 h-20 border-b border-neutral-200">
           <h2 className="font-serif text-xl text-charcoal">Your Bag ({lines.length})</h2>
           <button onClick={close} aria-label="Close cart" className="text-charcoal text-2xl leading-none">
             &times;
@@ -36,7 +36,7 @@ export default function CartDrawer() {
           )}
           {lines.map((line) => (
             <div key={`${line.productId}-${line.variantId}`} className="flex gap-4">
-              <div className="relative w-20 h-24 bg-white border border-gold/20 flex-shrink-0">
+              <div className="relative w-20 h-24 bg-white border border-neutral-200 flex-shrink-0">
                 {line.image && (
                   <Image src={line.image} alt={line.name} fill className="object-cover" />
                 )}
@@ -46,7 +46,7 @@ export default function CartDrawer() {
                 {line.variantLabel && (
                   <p className="text-xs text-charcoal/50">{line.variantLabel}</p>
                 )}
-                <p className="text-gold-dark text-sm font-semibold mt-1">R{line.price.toFixed(0)}</p>
+                <p className="text-accent text-sm font-semibold mt-1">R{line.price.toFixed(0)}</p>
                 <div className="flex items-center gap-2 mt-2">
                   <button
                     className="w-6 h-6 border border-charcoal/20 text-sm"
@@ -73,7 +73,7 @@ export default function CartDrawer() {
           ))}
         </div>
 
-        <div className="border-t border-gold/30 px-6 py-5 space-y-3">
+        <div className="border-t border-neutral-200 px-6 py-5 space-y-3">
           <div className="flex justify-between text-charcoal font-semibold">
             <span>Subtotal</span>
             <span>R{total.toFixed(0)}</span>
@@ -85,7 +85,7 @@ export default function CartDrawer() {
             className={`block text-center py-3 uppercase tracking-widest text-sm font-semibold transition-colors ${
               lines.length === 0
                 ? "bg-charcoal/20 text-charcoal/40 pointer-events-none"
-                : "bg-charcoal text-cream hover:bg-gold-dark"
+                : "bg-charcoal text-white hover:bg-accent"
             }`}
           >
             Checkout
