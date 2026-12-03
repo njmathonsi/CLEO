@@ -24,11 +24,11 @@ type FlowingMenuProps = {
 function FlowingMenu({
   items = [],
   speed = 15,
-  textColor = "#F4EEDF",
-  bgColor = "#201D1B",
-  marqueeBgColor = "#F4EEDF",
-  marqueeTextColor = "#201D1B",
-  borderColor = "#B8925A",
+  textColor = "#ffffff",
+  bgColor = "#222222",
+  marqueeBgColor = "#ffffff",
+  marqueeTextColor = "#222222",
+  borderColor = "#FA6338",
 }: FlowingMenuProps) {
   return (
     <div className="menu-wrap" style={{ backgroundColor: bgColor }}>
