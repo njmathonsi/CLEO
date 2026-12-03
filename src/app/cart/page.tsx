@@ -14,7 +14,7 @@ export default function CartPage() {
         <h1 className="font-serif text-3xl text-charcoal mb-4">Your bag is empty</h1>
         <Link
           href="/shop"
-          className="inline-block mt-4 bg-charcoal text-cream px-8 py-3 uppercase tracking-widest text-sm hover:bg-gold-dark"
+          className="inline-block mt-4 bg-charcoal text-white px-8 py-3 uppercase tracking-widest text-sm hover:bg-accent"
         >
           Continue Shopping
         </Link>
@@ -26,16 +26,16 @@ export default function CartPage() {
     <div className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="font-serif text-3xl text-charcoal mb-8">Your Bag</h1>
 
-      <div className="divide-y divide-gold/20">
+      <div className="divide-y divide-neutral-200">
         {lines.map((line) => (
           <div key={`${line.productId}-${line.variantId}`} className="flex gap-5 py-5">
-            <div className="relative w-24 h-32 bg-white border border-gold/20 flex-shrink-0">
+            <div className="relative w-24 h-32 bg-white border border-neutral-200 flex-shrink-0">
               {line.image && <Image src={line.image} alt={line.name} fill className="object-cover" />}
             </div>
             <div className="flex-1">
               <p className="font-serif text-lg text-charcoal">{line.name}</p>
               {line.variantLabel && <p className="text-sm text-charcoal/50">{line.variantLabel}</p>}
-              <p className="text-gold-dark font-semibold mt-1">R{line.price.toFixed(0)}</p>
+              <p className="text-accent font-semibold mt-1">R{line.price.toFixed(0)}</p>
               <div className="flex items-center gap-3 mt-3">
                 <button
                   className="w-8 h-8 border border-charcoal/20"
@@ -74,7 +74,7 @@ export default function CartPage() {
           <p className="text-xs text-charcoal/50">Shipping calculated at checkout.</p>
           <Link
             href="/checkout"
-            className="block text-center py-4 bg-charcoal text-cream uppercase tracking-widest text-sm font-semibold hover:bg-gold-dark"
+            className="block text-center py-4 bg-charcoal text-white uppercase tracking-widest text-sm font-semibold hover:bg-accent"
           >
             Proceed to Checkout
           </Link>

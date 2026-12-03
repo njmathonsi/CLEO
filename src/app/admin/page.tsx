@@ -32,7 +32,7 @@ export default async function AdminDashboard() {
       <div className="flex items-center justify-between mb-8">
         <h1 className="font-serif text-3xl text-charcoal">Admin Dashboard</h1>
         <div className="flex items-center gap-4">
-          <Link href="/admin/products" className="text-sm uppercase tracking-widest text-gold-dark hover:underline">
+          <Link href="/admin/products" className="text-sm uppercase tracking-widest text-accent hover:underline">
             Manage Products
           </Link>
           <AdminLogoutButton />
@@ -40,24 +40,24 @@ export default async function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-3 gap-6 mb-10">
-        <div className="bg-white border border-gold/20 p-6">
+        <div className="bg-white border border-neutral-200 p-6">
           <p className="text-xs uppercase tracking-widest text-charcoal/50">Confirmed Revenue</p>
           <p className="font-serif text-3xl text-charcoal mt-2">R{revenue.toFixed(0)}</p>
         </div>
-        <div className="bg-white border border-gold/20 p-6">
+        <div className="bg-white border border-neutral-200 p-6">
           <p className="text-xs uppercase tracking-widest text-charcoal/50">Paid Orders</p>
           <p className="font-serif text-3xl text-charcoal mt-2">{orderCount}</p>
         </div>
-        <div className="bg-white border border-gold/20 p-6">
+        <div className="bg-white border border-neutral-200 p-6">
           <p className="text-xs uppercase tracking-widest text-charcoal/50">Active Products</p>
           <p className="font-serif text-3xl text-charcoal mt-2">{productCount}</p>
         </div>
       </div>
 
       <h2 className="font-serif text-xl text-charcoal mb-4">Recent Orders</h2>
-      <div className="bg-white border border-gold/20 overflow-x-auto">
+      <div className="bg-white border border-neutral-200 overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-charcoal text-cream text-xs uppercase tracking-widest">
+          <thead className="bg-charcoal text-white text-xs uppercase tracking-widest">
             <tr>
               <th className="text-left px-4 py-3">Order #</th>
               <th className="text-left px-4 py-3">Customer</th>
@@ -67,7 +67,7 @@ export default async function AdminDashboard() {
               <th className="text-left px-4 py-3">Date</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gold/10">
+          <tbody className="divide-y divide-neutral-200">
             {orders.map((order: any) => (
               <tr key={order.id}>
                 <td className="px-4 py-3 font-medium text-charcoal">{order.order_number}</td>
